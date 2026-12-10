@@ -1,530 +1,474 @@
-
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HURGHADA</title>
-  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
-  <style>
-    :root {
-      --teal: #087f83;
-      --teal-dark: #05666a;
-      --sand: #f4ead8;
-      --white: #ffffff;
-      --text: #203536;
-      --muted: #718080;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f7faf9;
-      color: var(--text);
-    }
-    header {
-      background: var(--teal);
-      color: white;
-      padding: 22px 16px;
-      text-align: center;
-    }
-    header h1 {
-      margin: 0 0 8px;
-      letter-spacing: 2px;
-    }
-    header p { margin: 0; }
-    nav {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      padding: 12px;
-      background: white;
-      flex-wrap: wrap;
-    }
-    button, select {
-      font: inherit;
-      border: 0;
-      border-radius: 9px;
-      padding: 11px 15px;
-      cursor: pointer;
-    }
-    button {
-      background: var(--teal);
-      color: white;
-    }
-    button:hover { background: var(--teal-dark); }
-    button:disabled {
-      opacity: .55;
-      cursor: not-allowed;
-    }
-    select {
-      background: var(--sand);
-      color: var(--text);
-    }
-    .container {
-      max-width: 1050px;
-      margin: auto;
-      padding: 18px;
-    }
-    .hero {
-      background: var(--sand);
-      border-radius: 16px;
-      padding: 30px 20px;
-      text-align: center;
-      margin-bottom: 22px;
-    }
-    .hero h2 { color: var(--teal-dark); }
-    .section-title {
-      color: var(--teal-dark);
-      margin: 28px 0 15px;
-    }
-    .products {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 15px;
-    }
-    .product {
-      background: white;
-      border-radius: 14px;
-      padding: 18px;
-      text-align: center;
-      box-shadow: 0 3px 12px #0000000b;
-    }
-    .product .picture {
-      background: var(--sand);
-      border-radius: 12px;
-      padding: 22px;
-      font-size: 42px;
-      margin-bottom: 12px;
-    }
-    .price {
-      color: var(--teal);
-      font-weight: bold;
-      margin: 12px;
-    }
-    .cart {
-      background: white;
-      padding: 18px;
-      border-radius: 14px;
-      margin-top: 25px;
-    }
-    .cart-item {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 9px 0;
-      border-bottom: 1px solid #eee;
-    }
-    #status {
-      padding: 12px;
-      border-radius: 9px;
-      background: #edf5f3;
-      margin-top: 15px;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-    }
-    footer {
-      text-align: center;
-      padding: 25px;
-      background: var(--teal-dark);
-      color: white;
-      margin-top: 35px;
-    }
-    @media(max-width: 500px) {
-      .container { padding: 12px; }
-      .hero { padding: 22px 12px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOKA - Pi Marketplace</title>
+
+<!-- Pi Network SDK -->
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+
+<style>
+:root {
+  --gold:#f5bd45;
+  --purple:#21143d;
+  --bg:#100d1c;
+  --card:#211a32;
+  --muted:#b8aecb;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:white;
+  font-family:Arial,sans-serif;
+}
+header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 7%;background:#19122a;
+  border-bottom:1px solid #38294d;
+}
+.logo{font-size:27px;font-weight:900;color:var(--gold);letter-spacing:3px}
+nav a{color:white;text-decoration:none;margin:0 10px;font-size:14px}
+button{cursor:pointer;border:0;border-radius:10px;font-weight:bold}
+button:disabled{opacity:.55;cursor:not-allowed}
+.login{background:var(--gold);padding:11px 17px;color:#21143d}
+.hero{
+  padding:65px 8%;text-align:center;
+  background:radial-gradient(ellipse at top,#49306e,#171126 65%);
+}
+.hero h1{font-size:42px;margin:0 0 15px}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#d1c6df;line-height:1.7}
+.primary{
+  background:var(--gold);color:#21143d;
+  padding:14px 25px;margin-top:15px;font-size:15px;
+}
+.stats{
+  display:flex;justify-content:center;gap:35px;
+  flex-wrap:wrap;margin-top:30px;color:var(--muted);
+}
+section{padding:35px 7%}
+.section-title{font-size:25px;margin-bottom:20px}
+.categories{display:flex;gap:10px;flex-wrap:wrap}
+.category{
+  background:#29213b;color:white;padding:11px 18px;
+  border:1px solid #443454;
+}
+.category.active{background:var(--gold);color:#21143d}
+.search{
+  width:100%;padding:15px;border-radius:10px;
+  border:1px solid #49385c;background:#211a32;
+  color:white;margin:10px 0 25px;font-size:15px;
+}
+.products{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:18px;
+}
+.product{
+  background:var(--card);border:1px solid #382b4d;
+  border-radius:15px;overflow:hidden;
+}
+.product-art{
+  height:145px;display:flex;align-items:center;
+  justify-content:center;font-size:55px;
+  background:linear-gradient(135deg,#49336a,#241936);
+}
+.product-info{padding:17px}
+.product-info p{color:var(--muted);font-size:13px}
+.price{color:var(--gold);font-weight:bold;font-size:18px}
+.add{
+  background:var(--gold);color:#21143d;
+  padding:11px;width:100%;margin-top:12px;
+}
+.cart{
+  background:#1d162c;border:1px solid #49385c;
+  padding:22px;border-radius:15px;
+}
+.cart-line{
+  display:flex;justify-content:space-between;
+  padding:9px 0;border-bottom:1px solid #382b4d;
+}
+.pay{
+  width:100%;background:var(--gold);color:#21143d;
+  padding:15px;margin-top:15px;font-size:16px;
+}
+#status{
+  color:var(--muted);font-size:14px;
+  margin-top:12px;line-height:1.6;
+}
+footer{
+  text-align:center;padding:30px;color:var(--muted);
+  border-top:1px solid #382b4d;font-size:13px;
+}
+@media(max-width:600px){
+  header{padding:15px 4%}
+  nav{display:none}
+  .hero h1{font-size:32px}
+  section{padding:28px 5%}
+}
+</style>
 </head>
-
 <body>
-  <header>
-    <h1>HURGHADA</h1>
-    <p id="subtitle">اكتشف الغردقة وتسوق وادفع باستخدام Pi</p>
-  </header>
 
+<header>
+  <div class="logo">LOKA</div>
   <nav>
-    <select id="language" onchange="changeLanguage()">
-      <option value="ar">العربية</option>
-      <option value="en">English</option>
-      <option value="de">Deutsch</option>
-    </select>
-    <button id="loginBtn" onclick="loginPi()">تسجيل الدخول بواسطة Pi</button>
-    <button onclick="showCart()" id="cartBtn">السلة</button>
+    <a href="#home">Home</a>
+    <a href="#shop">Marketplace</a>
+    <a href="#cart">Cart</a>
   </nav>
+  <button class="login" id="loginButton" onclick="loginPi()">
+    Login with Pi
+  </button>
+</header>
 
-  <main class="container">
-    <section class="hero">
-      <h2 id="welcome">مرحباً بك في الغردقة</h2>
-      <p id="intro">اكتشف المنتجات والتجارب المميزة في مدينة البحر الأحمر.</p>
-    </section>
+<div class="hero" id="home">
+  <h1>Welcome to <span>LOKA</span></h1>
+  <p>Your digital marketplace powered by Pi Network.<br>
+  Discover products, services and new opportunities.</p>
+  <button class="primary" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">
+    Explore Marketplace
+  </button>
+  <div class="stats">
+    <span>🛍️ Digital Marketplace</span>
+    <span>🟣 Pi Payments</span>
+    <span>🌍 Global Community</span>
+  </div>
+</div>
 
-    <h2 class="section-title" id="shopTitle">متجر الغردقة</h2>
-    <section class="products" id="products"></section>
+<section id="shop">
+  <h2 class="section-title">Explore Categories</h2>
+  <div class="categories">
+    <button class="category active" onclick="filterProducts('All',this)">All</button>
+    <button class="category" onclick="filterProducts('Digital',this)">Digital</button>
+    <button class="category" onclick="filterProducts('Services',this)">Services</button>
+    <button class="category" onclick="filterProducts('Design',this)">Design</button>
+    <button class="category" onclick="filterProducts('Other',this)">Other</button>
+  </div>
 
-    <section class="cart" id="cartSection">
-      <h2 id="cartTitle">سلة المشتريات</h2>
-      <div id="cartItems">السلة فارغة</div>
-      <h3><span id="totalLabel">الإجمالي:</span> <span id="total">0</span> π</h3>
-      <button id="payBtn" onclick="payWithPi()">الدفع باستخدام Pi</button>
-      <div id="status">سجّل الدخول باستخدام Pi للبدء.</div>
-    </section>
-  </main>
+  <input class="search" id="search" placeholder="Search products..." oninput="renderProducts()">
 
-  <footer>
-    HURGHADA © 2026
-  </footer>
+  <h2 class="section-title">Featured Products</h2>
+  <div class="products" id="products"></div>
+</section>
+
+<section id="cart">
+  <h2 class="section-title">🛒 Your Shopping Cart</h2>
+  <div class="cart">
+    <div id="cartItems">Your cart is empty.</div>
+    <h3>Total: <span class="price" id="total">0 π</span></h3>
+    <button class="pay" id="payButton" onclick="payWithPi()">
+      Pay with Pi
+    </button>
+    <div id="status" role="status" aria-live="polite"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">LOKA</div>
+  <p>Built for the Pi Network ecosystem.</p>
+  <p>© 2026 LOKA. All rights reserved.</p>
+</footer>
 
 <script>
-  // Pi Testnet configuration
-  const API_APPROVE = "/api/pi/approve";
-  const API_COMPLETE = "/api/pi/complete";
+/* ==============================
+   PI NETWORK INITIALIZATION
+============================== */
 
-  let piUser = null;
-  let piAccessToken = null;
-  let cart = [];
-  let currentLanguage = "ar";
-  let paymentInProgress = false;
+let piUser = null;
+let piAccessToken = null;
+let currentCategory = "All";
+let cart = [];
+let paymentInProgress = false;
 
-  const products = [
-    { id: 1, name: "كوب الغردقة", en: "Hurghada Mug", de: "Hurghada Tasse", price: 1, icon: "☕" },
-    { id: 2, name: "حقيبة الشاطئ", en: "Beach Bag", de: "Strandtasche", price: 2, icon: "👜" },
-    { id: 3, name: "قبعة الشاطئ", en: "Beach Cap", de: "Strandkappe", price: 3, icon: "🧢" },
-    { id: 4, name: "مغناطيس تذكاري", en: "Souvenir Magnet", de: "Souvenir-Magnet", price: 1, icon: "🧲" },
-    { id: 5, name: "تجربة البحر", en: "Sea Experience", de: "Meereserlebnis", price: 5, icon: "🌊" }
-  ];
+const API_APPROVE = "/api/approve";
+const API_COMPLETE = "/api/complete";
 
-  const translations = {
-    ar: {
-      subtitle: "اكتشف الغردقة وتسوق وادفع باستخدام Pi",
-      login: "تسجيل الدخول بواسطة Pi",
-      logout: "تم تسجيل الدخول",
-      cart: "السلة",
-      welcome: "مرحباً بك في الغردقة",
-      intro: "اكتشف المنتجات والتجارب المميزة في مدينة البحر الأحمر.",
-      shop: "متجر الغردقة",
-      add: "أضف للسلة",
-      cartTitle: "سلة المشتريات",
-      empty: "السلة فارغة",
-      total: "الإجمالي:",
-      pay: "الدفع باستخدام Pi",
-      loginFirst: "سجّل الدخول باستخدام Pi أولاً.",
-      loginSuccess: "تم تسجيل الدخول بنجاح.",
-      loginError: "تعذر تسجيل الدخول: ",
-      added: "تمت إضافة المنتج إلى السلة.",
-      paymentStart: "جاري تجهيز عملية الدفع...",
-      paymentSuccess: "تم تأكيد الدفع بنجاح!",
-      paymentCancel: "تم إلغاء الدفع.",
-      paymentError: "حدث خطأ في الدفع: ",
-      backendError: "تعذر تأكيد العملية من الخادم: ",
-      noItems: "السلة فارغة."
-    },
-    en: {
-      subtitle: "Discover Hurghada, shop and pay with Pi",
-      login: "Sign in with Pi",
-      logout: "Signed in",
-      cart: "Cart",
-      welcome: "Welcome to Hurghada",
-      intro: "Discover special products and experiences in the Red Sea city.",
-      shop: "Hurghada Shop",
-      add: "Add to cart",
-      cartTitle: "Shopping Cart",
-      empty: "Your cart is empty",
-      total: "Total:",
-      pay: "Pay with Pi",
-      loginFirst: "Please sign in with Pi first.",
-      loginSuccess: "Successfully signed in.",
-      loginError: "Login failed: ",
-      added: "Product added to cart.",
-      paymentStart: "Preparing payment...",
-      paymentSuccess: "Payment completed successfully!",
-      paymentCancel: "Payment cancelled.",
-      paymentError: "Payment error: ",
-      backendError: "Server confirmation failed: ",
-      noItems: "Your cart is empty."
-    },
-    de: {
-      subtitle: "Entdecke Hurghada, kaufe ein und bezahle mit Pi",
-      login: "Mit Pi anmelden",
-      logout: "Angemeldet",
-      cart: "Warenkorb",
-      welcome: "Willkommen in Hurghada",
-      intro: "Entdecke besondere Produkte und Erlebnisse am Roten Meer.",
-      shop: "Hurghada Shop",
-      add: "In den Warenkorb",
-      cartTitle: "Warenkorb",
-      empty: "Der Warenkorb ist leer",
-      total: "Gesamt:",
-      pay: "Mit Pi bezahlen",
-      loginFirst: "Bitte melde dich zuerst mit Pi an.",
-      loginSuccess: "Erfolgreich angemeldet.",
-      loginError: "Anmeldung fehlgeschlagen: ",
-      added: "Produkt wurde hinzugefügt.",
-      paymentStart: "Zahlung wird vorbereitet...",
-      paymentSuccess: "Zahlung erfolgreich abgeschlossen!",
-      paymentCancel: "Zahlung abgebrochen.",
-      paymentError: "Zahlungsfehler: ",
-      backendError: "Serverbestätigung fehlgeschlagen: ",
-      noItems: "Der Warenkorb ist leer."
-    }
-  };
+function setStatus(message) {
+  document.getElementById("status").textContent = message;
+}
 
-  function t(key) {
-    return translations[currentLanguage][key];
+function initPi() {
+  if (!window.Pi) {
+    setStatus("Open LOKA inside Pi Browser to use Pi features.");
+    return;
   }
 
-  function setStatus(message) {
-    document.getElementById("status").textContent = message;
-  }
-
-  function changeLanguage() {
-    currentLanguage = document.getElementById("language").value;
-    document.documentElement.lang = currentLanguage;
-    document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
-
-    document.getElementById("subtitle").textContent = t("subtitle");
-    document.getElementById("loginBtn").textContent =
-      piUser ? t("logout") : t("login");
-    document.getElementById("cartBtn").textContent = t("cart");
-    document.getElementById("welcome").textContent = t("welcome");
-    document.getElementById("intro").textContent = t("intro");
-    document.getElementById("shopTitle").textContent = t("shop");
-    document.getElementById("cartTitle").textContent = t("cartTitle");
-    document.getElementById("totalLabel").textContent = t("total");
-    document.getElementById("payBtn").textContent = t("pay");
-
-    renderProducts();
-    renderCart();
-  }
-
-  function getProductName(product) {
-    if (currentLanguage === "en") return product.en;
-    if (currentLanguage === "de") return product.de;
-    return product.name;
-  }
-
-  function renderProducts() {
-    const container = document.getElementById("products");
-    container.innerHTML = "";
-
-    products.forEach(product => {
-      const card = document.createElement("div");
-      card.className = "product";
-
-      const picture = document.createElement("div");
-      picture.className = "picture";
-      picture.textContent = product.icon;
-
-      const name = document.createElement("h3");
-      name.textContent = getProductName(product);
-
-      const price = document.createElement("div");
-      price.className = "price";
-      price.textContent = product.price + " π";
-
-      const addButton = document.createElement("button");
-      addButton.textContent = t("add");
-      addButton.onclick = () => addToCart(product.id);
-
-      card.append(picture, name, price, addButton);
-      container.appendChild(card);
+  try {
+    window.Pi.init({
+      version: "2.0",
+      sandbox: true
     });
+    setStatus("Pi SDK initialized. Ready to connect.");
+  } catch (error) {
+    console.error("Pi initialization error:", error);
+    setStatus("Pi SDK initialization failed.");
   }
+}
 
-  function addToCart(productId) {
-    const product = products.find(p => p.id === productId);
-    if (!product) return;
+/* ==============================
+   PRODUCTS
+============================== */
 
-    cart.push(product);
-    renderCart();
-    setStatus(t("added"));
-  }
+const products = [
+ {id:1,name:"Digital Package",category:"Digital",price:5,icon:"💎",desc:"Useful digital products."},
+ {id:2,name:"Creative Design",category:"Design",price:3,icon:"🎨",desc:"Creative design services."},
+ {id:3,name:"Online Services",category:"Services",price:8,icon:"⚡",desc:"Professional online services."},
+ {id:4,name:"Premium Collection",category:"Other",price:10,icon:"⭐",desc:"Special digital collection."},
+ {id:5,name:"Website Template",category:"Digital",price:6,icon:"💻",desc:"Modern website template."},
+ {id:6,name:"Business Support",category:"Services",price:4,icon:"🤝",desc:"Support for your business."}
+];
 
-  function renderCart() {
-    const container = document.getElementById("cartItems");
-    container.innerHTML = "";
+function renderProducts(){
+ const query=document.getElementById("search").value.toLowerCase();
+ const shown=products.filter(p=>
+  (currentCategory==="All"||p.category===currentCategory)&&
+  p.name.toLowerCase().includes(query)
+ );
 
-    if (cart.length === 0) {
-      container.textContent = t("empty");
-    } else {
-      cart.forEach((product, index) => {
-        const row = document.createElement("div");
-        row.className = "cart-item";
+ document.getElementById("products").innerHTML=shown.map(p=>`
+  <div class="product">
+   <div class="product-art">${p.icon}</div>
+   <div class="product-info">
+    <h3>${p.name}</h3>
+    <p>${p.desc}</p>
+    <div class="price">${p.price} π</div>
+    <button class="add" onclick="addToCart(${p.id})">Add to Cart</button>
+   </div>
+  </div>
+ `).join("");
+}
 
-        const name = document.createElement("span");
-        name.textContent = getProductName(product) + " — " + product.price + " π";
+function filterProducts(category,button){
+ currentCategory=category;
+ document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ renderProducts();
+}
 
-        const remove = document.createElement("button");
-        remove.textContent = "×";
-        remove.setAttribute("aria-label", "Remove item");
-        remove.onclick = () => {
-          cart.splice(index, 1);
-          renderCart();
-        };
+function addToCart(id){
+ const product=products.find(p=>p.id===id);
+ if(!product)return;
+ cart.push(product);
+ renderCart();
+}
 
-        row.append(name, remove);
-        container.appendChild(row);
+function renderCart(){
+ const area=document.getElementById("cartItems");
+
+ if(cart.length===0){
+  area.textContent="Your cart is empty.";
+ } else {
+  area.innerHTML=cart.map((p,i)=>`
+   <div class="cart-line">
+    <span>${p.name} - ${p.price} π</span>
+    <button onclick="removeItem(${i})">✕</button>
+   </div>
+  `).join("");
+ }
+
+ const total=cart.reduce((sum,p)=>sum+p.price,0);
+ document.getElementById("total").textContent=total+" π";
+}
+
+function removeItem(index){
+ if(paymentInProgress)return;
+ cart.splice(index,1);
+ renderCart();
+}
+
+/* ==============================
+   PI AUTHENTICATION
+============================== */
+
+async function loginPi(){
+ if(!window.Pi){
+  alert("Please open LOKA inside Pi Browser.");
+  return;
+ }
+
+ const button=document.getElementById("loginButton");
+ button.disabled=true;
+ button.textContent="Connecting...";
+
+ try {
+  const auth=await window.Pi.authenticate(
+   ["username","payments"],
+   onIncompletePaymentFound
+  );
+
+  piUser=auth.user;
+  piAccessToken=auth.accessToken;
+
+  button.textContent="Hi, "+piUser.username;
+  setStatus("Successfully connected to Pi as "+piUser.username);
+
+ } catch(error) {
+  console.error("Pi login error:",error);
+  button.textContent="Login with Pi";
+  alert("Pi login failed: "+(error.message||error));
+ } finally {
+  button.disabled=false;
+ }
+}
+
+/* Handle interrupted payments */
+function onIncompletePaymentFound(payment){
+ console.warn("Incomplete Pi payment found:",payment);
+ setStatus("An incomplete Pi payment was found. Please contact support before starting another payment.");
+}
+
+/* ==============================
+   BACKEND REQUESTS
+============================== */
+
+async function sendToBackend(endpoint,data){
+ const response=await fetch(endpoint,{
+  method:"POST",
+  headers:{
+   "Content-Type":"application/json",
+   "Authorization":"Bearer "+piAccessToken
+  },
+  body:JSON.stringify(data)
+ });
+
+ const result=await response.json().catch(()=>({}));
+
+ if(!response.ok){
+  throw new Error(result.error||result.message||"Backend request failed ("+response.status+")");
+ }
+
+ return result;
+}
+
+/* ==============================
+   PI PAYMENT
+============================== */
+
+async function payWithPi(){
+
+ if(cart.length===0){
+  alert("Your cart is empty!");
+  return;
+ }
+
+ if(!piUser||!piAccessToken){
+  alert("Please login with Pi first.");
+  return;
+ }
+
+ if(!window.Pi){
+  alert("Pi SDK is not available. Open LOKA in Pi Browser.");
+  return;
+ }
+
+ if(paymentInProgress)return;
+
+ const total=cart.reduce((sum,p)=>sum+p.price,0);
+
+ if(!Number.isFinite(total)||total<=0){
+  alert("Invalid payment amount.");
+  return;
+ }
+
+ const button=document.getElementById("payButton");
+ paymentInProgress=true;
+ button.disabled=true;
+ button.textContent="Processing...";
+ setStatus("Preparing your Pi payment...");
+
+ const order={
+  products:cart.map(p=>({
+   id:p.id,
+   name:p.name,
+   price:p.price
+  })),
+  total:total,
+  username:piUser.username
+ };
+
+ try {
+
+  window.Pi.createPayment(
+   {
+    amount:total,
+    memo:"LOKA Marketplace Order",
+    metadata:order
+   },
+   {
+    onReadyForServerApproval:async(paymentId)=>{
+     try{
+      setStatus("Waiting for payment approval...");
+
+      await sendToBackend(API_APPROVE,{
+       paymentId:paymentId
       });
+
+      setStatus("Payment approved. Please confirm in Pi Wallet.");
+
+     }catch(error){
+      console.error("Approval error:",error);
+      setStatus("Payment approval failed: "+error.message);
+     }
+    },
+
+    onReadyForServerCompletion:async(paymentId,txid)=>{
+     try{
+      setStatus("Confirming payment on Pi Network...");
+
+      const result=await sendToBackend(API_COMPLETE,{
+       paymentId:paymentId,
+       txid:txid
+      });
+
+      cart=[];
+      renderCart();
+
+      setStatus("Payment completed successfully! Thank you for shopping at LOKA.");
+
+      alert("Your Pi payment has been completed successfully!");
+
+     }catch(error){
+      console.error("Completion error:",error);
+      setStatus("Payment completion needs attention: "+error.message);
+     }finally{
+      paymentInProgress=false;
+      button.disabled=false;
+      button.textContent="Pay with Pi";
+     }
+    },
+
+    onCancel:(paymentId)=>{
+     console.log("Payment cancelled:",paymentId);
+     setStatus("Payment cancelled.");
+     paymentInProgress=false;
+     button.disabled=false;
+     button.textContent="Pay with Pi";
+    },
+
+    onError:(error,payment)=>{
+     console.error("Pi payment error:",error,payment);
+     setStatus("Payment error: "+(error.message||error));
+     paymentInProgress=false;
+     button.disabled=false;
+     button.textContent="Pay with Pi";
     }
+   }
+  );
 
-    document.getElementById("total").textContent =
-      cart.reduce((sum, item) => sum + item.price, 0);
-  }
+ }catch(error){
+  console.error("Create payment error:",error);
+  setStatus("Could not start payment: "+error.message);
+  paymentInProgress=false;
+  button.disabled=false;
+  button.textContent="Pay with Pi";
+ }
+}
 
-  function showCart() {
-    document.getElementById("cartSection").scrollIntoView({
-      behavior: "smooth"
-    });
-  }
+/* START */
+renderProducts();
+renderCart();
+initPi();
 
-  async function loginPi() {
-    if (!window.Pi) {
-      setStatus("Pi SDK is not available. Open this app in Pi Browser.");
-      return;
-    }
-
-    try {
-      const auth = await window.Pi.authenticate(
-        ["username", "payments"],
-        onIncompletePaymentFound
-      );
-
-      piUser = auth.user;
-      piAccessToken = auth.accessToken;
-
-      document.getElementById("loginBtn").textContent = t("logout");
-      setStatus(t("loginSuccess") + " @" + piUser.username);
-    } catch (error) {
-      setStatus(t("loginError") + (error.message || error));
-    }
-  }
-
-  function onIncompletePaymentFound(payment) {
-    console.log("Incomplete Pi payment:", payment);
-    setStatus("There is an incomplete Pi payment. Please contact support if needed.");
-  }
-
-  async function sendToBackend(url, data) {
-    const response = await fetch(url, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": "Bearer " + piAccessToken
-      },
-      body: JSON.stringify(data)
-    });
-
-    const result = await response.json().catch(() => ({}));
-
-    if (!response.ok) {
-      throw new Error(result.error || result.message || "HTTP " + response.status);
-    }
-
-    return result;
-  }
-
-  async function payWithPi() {
-    if (!piUser || !piAccessToken) {
-      setStatus(t("loginFirst"));
-      return;
-    }
-
-    if (cart.length === 0) {
-      setStatus(t("noItems"));
-      return;
-    }
-
-    if (paymentInProgress) return;
-
-    if (!window.Pi) {
-      setStatus("Pi SDK is not available. Open this app in Pi Browser.");
-      return;
-    }
-
-    const amount = cart.reduce((sum, item) => sum + item.price, 0);
-    const orderItems = cart.map(item => ({
-      id: item.id,
-      name: getProductName(item),
-      price: item.price
-    }));
-
-    paymentInProgress = true;
-    document.getElementById("payBtn").disabled = true;
-    setStatus(t("paymentStart"));
-
-    try {
-      await window.Pi.createPayment(
-        {
-          amount: amount,
-          memo: "HURGHADA Shop Order",
-          metadata: {
-            items: orderItems,
-            username: piUser.username
-          }
-        },
-        {
-          onReadyForServerApproval: async (paymentId) => {
-            try {
-              await sendToBackend(API_APPROVE, {
-                paymentId: paymentId
-              });
-            } catch (error) {
-              setStatus(t("backendError") + error.message);
-            }
-          },
-
-          onReadyForServerCompletion: async (paymentId, txid) => {
-            try {
-              await sendToBackend(API_COMPLETE, {
-                paymentId: paymentId,
-                txid: txid
-              });
-
-              cart = [];
-              renderCart();
-              setStatus(t("paymentSuccess"));
-            } catch (error) {
-              setStatus(t("backendError") + error.message);
-            } finally {
-              paymentInProgress = false;
-              document.getElementById("payBtn").disabled = false;
-            }
-          },
-
-          onCancel: (paymentId) => {
-            console.log("Payment cancelled:", paymentId);
-            paymentInProgress = false;
-            document.getElementById("payBtn").disabled = false;
-            setStatus(t("paymentCancel"));
-          },
-
-          onError: (error, payment) => {
-            console.error("Pi payment error:", error, payment);
-            paymentInProgress = false;
-            document.getElementById("payBtn").disabled = false;
-            setStatus(t("paymentError") + (error.message || error));
-          }
-        }
-      );
-    } catch (error) {
-      paymentInProgress = false;
-      document.getElementById("payBtn").disabled = false;
-      setStatus(t("paymentError") + (error.message || error));
-    }
-  }
-
-  // Initialize Pi SDK for Testnet
-  if (window.Pi) {
-    try {
-      window.Pi.init({ version: "2.0", sandbox: true });
-    } catch (error) {
-      console.error("Pi initialization error:", error);
-    }
-  }
-
-  renderProducts();
-  renderCart();
-  changeLanguage();
 </script>
 </body>
 </html>
